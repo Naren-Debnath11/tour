@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+
+    .success-container{
+        height:80vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .success-card{
+        background:white;
+        padding:50px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .success-icon{
+        font-size:80px;
+        color:green;
+    }
+
+    .success-title{
+        margin-top:20px;
+        font-size:40px;
+        font-weight:bold;
+        color:#222;
+    }
+
+    .success-text{
+        margin-top:15px;
+        color:gray;
+        font-size:18px;
+    }
+
+</style>
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h1 class="success-title">
+            Booking Confirmed!
+        </h1>
+
+        <p class="success-text">
+            Congratulations! Your reservation has been successfully booked.
+        </p>
+
+        <a 
+        href="/listings" 
+        class="btn btn-success mt-4">
+            Back To Listings
+        </a>
+
+    </div>
+
+</div>

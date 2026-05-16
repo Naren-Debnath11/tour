@@ -1,0 +1,116 @@
+<% layout("/layouts/boilerplate") %>
+<!-- <style>
+
+    body{
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+       
+
+        
+    }
+
+    .form{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        background-color: white;
+
+        padding: 30px;
+
+        border: 1px solid #ccc;
+
+        border-radius: 10px;
+
+        box-shadow: 0 4px 14px blue;
+
+        width: 350px;
+    }
+
+    input,
+    textarea{
+        width: 100%;
+
+        padding: 10px;
+
+        margin-bottom: 15px;
+
+        border: 1px solid #ccc;
+
+        border-radius: 5px;
+
+        box-sizing: border-box;
+    }
+
+    textarea{
+        resize: none;
+        height: 80px;
+    }
+
+    button{
+        width: 100%;
+
+        padding: 10px;
+
+        border: none;
+
+        border-radius: 5px;
+
+        background-color: black;
+
+        color: white;
+
+        font-size: 16px;
+
+        cursor: pointer;
+    }
+
+    button:hover{
+        background-color: #333;
+    }
+
+</style> -->
+<body>
+    <div class="col-8 offset-2">
+        <h3>Create a New Listing</h3>
+    <form action="/listings" method="post">
+        <div class="mb-3">
+        <label for="title" class="form-label">title</label>
+        <input name="listing[title]" placeholder="enter title" type="text" class="form-control  border border-2 border-dark">
+        </div>
+        <div  class="mb-3">
+            <label for="desciption" class="form-label">description</label>
+            <textarea name="listing[description]"" placeholder="enter desciption" class="form-control  border border-2 border-dark"></textarea>
+        </div>
+        
+        <div  class="mb-3">
+            <label for="image" class="form-label">image</label>
+            <input name="listing[image]" placeholder="enter image" class="form-control  border border-2 border-dark">
+        </div>
+
+         <div class="row">
+        <div  class="mb-3 col-md-4">
+             <label for="price" class="form-label ">price</label>
+        <input name="listing[price]" placeholder="enter price" type="number" class="form-control  border border-2 border-dark">
+        </div>
+         <div  class="mb-3 col-md-8">
+        <label for="country" class="form-label ">country</label>
+        <input name="listing[country]" placeholder="enter country" type="text" class="form-control  border border-2 border-dark">
+        </div>
+        </div>
+
+        <div  class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" placeholder="enter location" type="text" class="form-control  border border-2 border-dark">
+        </div>
+        <br>
+        <button class="btn btn-primary">Send</button>
+    
+
+    </form>
+    </div>
+</body>

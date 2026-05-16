@@ -1,0 +1,148 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+
+    body{
+      background:#f5f5f5;
+    }
+
+    .reserve-container{
+      max-width:700px;
+      margin:50px auto;
+    }
+
+    .reserve-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .listing-img{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+      border-radius:15px;
+    }
+
+    .price{
+      color:#ff385c;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+  </style>
+
+</head>
+<body data-price="<%= listing.price %>">
+
+<div class="container reserve-container">
+
+  <div class="reserve-card">
+
+    <img src="<%= listing.image.url %>" class="listing-img">
+
+    <h2 class="mt-3">
+      <%= listing.title %>
+    </h2>
+
+    <p class="text-muted">
+      <%= listing.description %>
+    </p>
+
+    <h3 class="price">
+      ₹ <%= listing.price.toLocaleString("en-IN") %>
+      <span style="font-size:16px;color:gray;"> / night</span>
+    </h3>
+
+    <hr>
+
+    <form action="/listings/<%= listing._id %>/booked" method="POST">
+
+      <!-- Check In -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Check-In Date
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          id="checkIn"
+          name="checkIn"
+          required
+        >
+
+      </div>
+
+      <!-- Check Out -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Check-Out Date
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          id="checkOut"
+          name="checkOut"
+          required
+        >
+
+      </div>
+
+      <!-- Total Days -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Total Days
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          id="days"
+          readonly
+        >
+
+      </div>
+
+      <!-- Total Price -->
+      <div class="mb-3">
+
+        <label class="form-label">
+          Total Price
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          id="totalPrice"
+          readonly
+        >
+
+      </div>
+
+      <input
+        type="hidden"
+        name="totalAmount"
+        id="hiddenPrice"
+      >
+
+    <a 
+href="/listings/<%= listing._id %>/reserve/booked"
+class="btn btn-danger w-100">
+
+    Confirm Booking
+
+</a>
+
+    </form>
+
+  </div>
+
+</div>
+<script src="/reserve.js"></script>
+    
+</body>
